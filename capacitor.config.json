@@ -1,0 +1,13 @@
+{
+  "appId": "com.alisara.mountainstronghold",
+  "appName": "دژ کوهستان",
+  "webDir": "www",
+  "android": {
+    "allowMixedContent": false,
+    "backgroundColor": "#0f1f1b",
+    "webContentsDebuggingEnabled": false
+  },
+  "server": {
+    "androidScheme": "https"
+  }
+}
