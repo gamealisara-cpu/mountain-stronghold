@@ -8,6 +8,9 @@ on:
 permissions:
   contents: write
 
+env:
+  ANDROID_HOME: /usr/local/lib/android/sdk
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -23,12 +26,14 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - uses: android-actions/setup-android@v3
-
-      - name: Install Android SDK packages
+      - name: Install the Android SDK packages this project needs
         run: |
-          yes | sdkmanager --licenses > /dev/null || true
-          sdkmanager --install "platforms;android-34" "build-tools;34.0.0" "platform-tools"
+          SDKM=$(ls -d "$ANDROID_HOME"/cmdline-tools/*/bin | head -1)
+          echo "sdkmanager: $SDKM"
+          echo "$SDKM" >> "$GITHUB_PATH"
+          yes | "$SDKM/sdkmanager" --licenses > /dev/null 2>&1 || true
+          "$SDKM/sdkmanager" --install "platforms;android-34" "build-tools;34.0.0" "platform-tools"
+          ls "$ANDROID_HOME/platforms"
 
       - name: Install npm dependencies
         run: npm install --no-audit --no-fund
